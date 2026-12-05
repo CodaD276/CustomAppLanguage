@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Per-App System Locale</string>
+    <string name="xposed_description">Spoof system locale per app without changing the device language</string>
+
+    <string name="search_apps_hint">Search apps or packages</string>
+    <string name="search_locales_hint">Search language or tag (e.g. en-US, Japanese)</string>
+
+    <string name="tab_configured">Configured</string>
+    <string name="tab_user_apps">User Apps</string>
+    <string name="tab_all_apps">All</string>
+
+    <string name="section_status">Status</string>
+    <string name="section_apps">Applications</string>
+    <string name="section_apps_count">Applications (%d)</string>
+    <string name="section_scope">Scope</string>
+    <string name="section_common">Common</string>
+    <string name="section_all_languages">All Languages</string>
+    <string name="section_all_languages_count">All Languages (%d)</string>
+
+    <string name="row_module_status">Module status</string>
+    <string name="row_system_language">System language</string>
+    <string name="row_configured_apps">Configured apps</string>
+
+    <string name="status_active">Active</string>
+    <string name="status_restricted">Restricted</string>
+    <string name="status_inactive">Not active</string>
+
+    <string name="status_footer_active">XSharedPreferences is ready. Restart the target app after changing its language.</string>
+    <string name="status_footer_restricted">Module is loaded, but preferences are not world-readable. Ensure LSPosed supports xposedsharedprefs and reboot.</string>
+    <string name="status_footer_inactive">Enable this module in LSPosed, select target apps in its scope, then choose a language below and restart the target app.</string>
+
+    <string name="locale_follow_system">Follow system</string>
+    <string name="locale_follow_system_desc">Use the device default language</string>
+    <string name="locale_default_short">Default</string>
+
+    <string name="tag_system">System</string>
+    <string name="tag_ui">UI</string>
+    <string name="tag_system_app">System App</string>
+
+    <string name="toggle_sys_title">Spoof system locale</string>
+    <string name="toggle_sys_desc">Overrides Resources.getSystem, LocaleManager, and SystemProperties.</string>
+    <string name="toggle_res_title">Spoof app UI resources</string>
+    <string name="toggle_res_desc">Replaces app Resources, AssetManager, and Configuration locales.</string>
+    <string name="scope_footer">Enable both options for complete isolation, or disable app UI spoofing to keep the app interface in its default language while faking system locale APIs.</string>
+
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_done">Done</string>
+    <string name="btn_save_restart">Save &amp; Relaunch App</string>
+
+    <string name="loading_apps">Loading installed apps…</string>
+    <string name="empty_search_title">No Results</string>
+    <string name="empty_search_subtitle">No apps match \"%s\".</string>
+    <string name="empty_search_action">Clear Search</string>
+    <string name="empty_configured_title">No Configured Apps</string>
+    <string name="empty_configured_subtitle">Switch to User Apps or All to configure a custom locale for an app.</string>
+    <string name="empty_configured_action">Browse User Apps</string>
+    <string name="empty_default_title">No Apps Found</string>
+    <string name="empty_default_subtitle">No applications match the current filter.</string>
+    <string name="empty_locales">No matching languages</string>
+
+    <string name="toast_saved">Saved. Restart the target app to apply changes.</string>
+    <string name="toast_force_stop_needed">Saved. Please force-stop the app and reopen it.</string>
+</resources>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <group
+        android:translateX="-3.5"
+        android:translateY="-3.5">
+
+    <!-- Monochrome globe + solid pill silhouette (evenOdd punched 'A' cutout) -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="4.2"
+        android:strokeLineCap="round"
+        android:pathData="M50,31 A19,19 0 1,0 50,69 A19,19 0 1,0 50,31 Z" />
+
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3.6"
+        android:strokeLineCap="round"
+        android:pathData="M32,50 L68,50" />
+
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3.6"
+        android:strokeLineJoin="round"
+        android:pathData="M50,31 C57.2,39 57.2,61 50,69 C42.8,61 42.8,39 50,31 Z" />
+
+    <!-- Badge with evenOdd triangular A-cutout for single-tint themed icons -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M62.5,56 L74.5,56 A6.5,6.5 0 0 1 81,62.5 L81,72.5 A6.5,6.5 0 0 1 74.5,79 L62.5,79 A6.5,6.5 0 0 1 56,72.5 L56,62.5 A6.5,6.5 0 0 1 62.5,56 Z M67.2,61.5 L62.5,73.5 L65.2,73.5 L66.3,70.7 L70.7,70.7 L71.8,73.5 L74.5,73.5 L69.8,61.5 Z M67.2,68.3 L68.5,64.8 L69.8,68.3 Z" />
+    </group>
+</vector>

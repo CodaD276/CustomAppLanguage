@@ -1,0 +1,29 @@
+# Build outputs
+build/
+dist/
+*.apk
+*.apk.idsig
+*.aab
+*.dex
+*.class
+
+# Signing material (never commit keys)
+*.keystore
+*.jks
+*.p12
+*.pem
+signing.properties
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.gradle/
+local.properties
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python
+__pycache__/
+*.pyc

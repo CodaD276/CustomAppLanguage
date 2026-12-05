@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 108 108">
+  <defs>
+    <linearGradient id="bg" x1="12" y1="6" x2="96" y2="102" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#389BFF"/>
+      <stop offset="0.52" stop-color="#007AFF"/>
+      <stop offset="1" stop-color="#0055D4"/>
+    </linearGradient>
+    <clipPath id="squircle">
+      <rect x="0" y="0" width="108" height="108" rx="24" ry="24"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#squircle)">
+    <rect width="108" height="108" fill="url(#bg)"/>
+    <g transform="translate(-3.5 -3.5)" fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="50" cy="50" r="19" stroke-width="4.2"/>
+      <path d="M32,50 L68,50" stroke-width="3.6"/>
+      <path d="M50,31 C57.2,39 57.2,61 50,69 C42.8,61 42.8,39 50,31 Z" stroke-width="3.6"/>
+    </g>
+    <g transform="translate(-3.5 -3.5)">
+      <path fill="#0066E8" d="M62,53 L75,53 A9,9 0 0 1 84,62 L84,73 A9,9 0 0 1 75,82 L62,82 A9,9 0 0 1 53,73 L53,62 A9,9 0 0 1 62,53 Z"/>
+      <path fill="#FFFFFF" d="M62.5,56 L74.5,56 A6.5,6.5 0 0 1 81,62.5 L81,72.5 A6.5,6.5 0 0 1 74.5,79 L62.5,79 A6.5,6.5 0 0 1 56,72.5 L56,62.5 A6.5,6.5 0 0 1 62.5,56 Z"/>
+      <path fill="none" stroke="#0068E8" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" d="M63.8,73.2 L68.5,61.8 L73.2,73.2 M65.4,69.8 L71.6,69.8"/>
+    </g>
+  </g>
+</svg>

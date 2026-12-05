@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">独立系统语言</string>
+    <string name="xposed_description">为指定应用单独伪装系统语言环境（无需修改手机全局语言）</string>
+
+    <string name="search_apps_hint">搜索应用名称或包名</string>
+    <string name="search_locales_hint">搜索语言名称或代码 (如 en-US、日语)</string>
+
+    <string name="tab_configured">已配置</string>
+    <string name="tab_user_apps">用户应用</string>
+    <string name="tab_all_apps">全部</string>
+
+    <string name="section_status">状态</string>
+    <string name="section_apps">应用列表</string>
+    <string name="section_apps_count">应用列表 (%d)</string>
+    <string name="section_scope">作用范围</string>
+    <string name="section_common">常用语言</string>
+    <string name="section_all_languages">全部语言</string>
+    <string name="section_all_languages_count">全部语言 (%d)</string>
+
+    <string name="row_module_status">模块状态</string>
+    <string name="row_system_language">系统语言</string>
+    <string name="row_configured_apps">已配置应用</string>
+
+    <string name="status_active">已激活</string>
+    <string name="status_restricted">权限受限</string>
+    <string name="status_inactive">未激活</string>
+
+    <string name="status_footer_active">XSharedPreferences 已就绪，修改应用语言后重启目标应用即可生效。</string>
+    <string name="status_footer_restricted">模块已加载，但配置目录不可读。请确认 LSPosed 支持 xposedsharedprefs 并重启设备。</string>
+    <string name="status_footer_inactive">请在 LSPosed 中启用本模块并勾选目标应用作用域，选择语言后重启目标应用即可生效。</string>
+
+    <string name="locale_follow_system">跟随系统</string>
+    <string name="locale_follow_system_desc">恢复手机默认语言环境</string>
+    <string name="locale_default_short">默认</string>
+
+    <string name="tag_system">系统</string>
+    <string name="tag_ui">界面</string>
+    <string name="tag_system_app">系统应用</string>
+
+    <string name="toggle_sys_title">伪装系统语言环境</string>
+    <string name="toggle_sys_desc">覆盖 Resources.getSystem、LocaleManager 与 SystemProperties</string>
+    <string name="toggle_res_title">同步切换应用界面语言</string>
+    <string name="toggle_res_desc">同步替换应用 Resources、AssetManager 与 Configuration</string>
+    <string name="scope_footer">同时开启两项可实现完整隔离；若仅需对系统接口伪装语言而保留应用原有界面语言，可关闭“同步切换应用界面语言”。</string>
+
+    <string name="btn_cancel">取消</string>
+    <string name="btn_done">完成</string>
+    <string name="btn_save_restart">保存并重启应用</string>
+
+    <string name="loading_apps">正在加载已安装应用…</string>
+    <string name="empty_search_title">无匹配结果</string>
+    <string name="empty_search_subtitle">未找到与“%s”相关的应用或包名</string>
+    <string name="empty_search_action">清除搜索</string>
+    <string name="empty_configured_title">暂无已配置应用</string>
+    <string name="empty_configured_subtitle">切换到“用户应用”或“全部”，点击任意应用即可配置独立语言</string>
+    <string name="empty_configured_action">浏览用户应用</string>
+    <string name="empty_default_title">暂无应用</string>
+    <string name="empty_default_subtitle">当前筛选条件下没有可显示的应用</string>
+    <string name="empty_locales">未找到匹配的语言</string>
+
+    <string name="toast_saved">已保存设置，重启目标应用后生效</string>
+    <string name="toast_force_stop_needed">已保存，请先强行停止该应用后再重新打开</string>
+</resources>
