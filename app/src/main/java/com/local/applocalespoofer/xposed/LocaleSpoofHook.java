@@ -13,6 +13,8 @@ import android.view.ContextThemeWrapper;
 
 import com.local.applocalespoofer.core.AppConstants;
 
+import java.io.File;
+import java.lang.reflect.Field;
 import java.util.Collections;
 import java.util.Locale;
 import java.util.Set;
@@ -37,7 +39,18 @@ public final class LocaleSpoofHook implements IXposedHookLoadPackage {
     };
     private static final Set<Resources> REFRESHED_RESOURCES =
             Collections.newSetFromMap(new WeakHashMap<Resources, Boolean>());
+    private static final WeakHashMap<Resources, CachedConfig> CONFIG_CACHE = new WeakHashMap<>();
     private static final AtomicBoolean ASSET_HOOK_LOGGED = new AtomicBoolean(false);
+
+    private static final class CachedConfig {
+        final Configuration rawSnapshot;
+        final Configuration spoofed;
+
+        CachedConfig(Configuration rawSnapshot, Configuration spoofed) {
+            this.rawSnapshot = rawSnapshot;
+            this.spoofed = spoofed;
+        }
+    }
 
     @Override
     public void handleLoadPackage(XC_LoadPackage.LoadPackageParam lpparam) throws Throwable {
@@ -56,6 +69,10 @@ public final class LocaleSpoofHook implements IXposedHookLoadPackage {
         }
 
         XSharedPreferences prefs = new XSharedPreferences(AppConstants.MODULE_PACKAGE, AppConstants.PREFS_NAME);
+        File prefsFile = prefs.getFile();
+        if (prefsFile == null || !prefsFile.canRead()) {
+            return;
+        }
         prefs.reload();
 
         String rawTag = prefs.getString(AppConstants.KEY_LOCALE_PREFIX + pkg, null);
@@ -262,6 +279,7 @@ public final class LocaleSpoofHook implements IXposedHookLoadPackage {
             final boolean spoofResources) {
         final Resources sysRes = safeGetSystemResources();
         final AssetManager sysAssets = (sysRes != null) ? sysRes.getAssets() : null;
+        final Object sysResImpl = safeGetResourcesImpl(sysRes);
 
         if (spoofSystem || spoofResources) {
             try {
@@ -279,13 +297,12 @@ public final class LocaleSpoofHook implements IXposedHookLoadPackage {
                             return;
                         }
                         Object res = param.getResult();
-                        if (res instanceof Configuration) {
+                        if (res instanceof Configuration && param.thisObject instanceof Resources) {
                             Configuration cfg = (Configuration) res;
                             Locale primary = getPrimaryLocale(cfg);
                             if (!targetLocale.equals(primary)) {
-                                Configuration copy = new Configuration(cfg);
-                                copy.setLocales(targetLocaleList);
-                                param.setResult(copy);
+                                param.setResult(resolveSpoofedConfig(
+                                        (Resources) param.thisObject, cfg, targetLocaleList));
                             }
                         }
                     }
@@ -332,14 +349,27 @@ public final class LocaleSpoofHook implements IXposedHookLoadPackage {
             try {
                 Class<?> resourcesImplClass = XposedHelpers.findClassIfExists("android.content.res.ResourcesImpl", classLoader);
                 if (resourcesImplClass != null) {
-                    XC_MethodHook resImplHook = new XC_MethodHook() {
+                    XposedBridge.hookAllMethods(resourcesImplClass, "updateConfiguration", new XC_MethodHook() {
                         @Override
                         protected void beforeHookedMethod(MethodHookParam param) {
+                            boolean isSysImpl = (sysResImpl != null && param.thisObject == sysResImpl);
+                            if (isSysImpl && !spoofSystem) {
+                                return;
+                            }
+                            if (!isSysImpl && !spoofResources) {
+                                return;
+                            }
                             patchConfigArgs(param.args, targetLocale, targetLocaleList);
                         }
-                    };
-                    XposedBridge.hookAllMethods(resourcesImplClass, "updateConfiguration", resImplHook);
-                    XposedBridge.hookAllConstructors(resourcesImplClass, resImplHook);
+                    });
+                    if (spoofResources) {
+                        XposedBridge.hookAllConstructors(resourcesImplClass, new XC_MethodHook() {
+                            @Override
+                            protected void beforeHookedMethod(MethodHookParam param) {
+                                patchConfigArgs(param.args, targetLocale, targetLocaleList);
+                            }
+                        });
+                    }
                 }
             } catch (Throwable t) {
                 logHookError("ResourcesImpl.updateConfiguration", t);
@@ -635,6 +665,22 @@ public final class LocaleSpoofHook implements IXposedHookLoadPackage {
         }
     }
 
+    private static Configuration resolveSpoofedConfig(
+            Resources res, Configuration cfg, LocaleList targetLocaleList) {
+        synchronized (CONFIG_CACHE) {
+            CachedConfig entry = CONFIG_CACHE.get(res);
+            if (entry != null && cfg.diff(entry.rawSnapshot) == 0
+                    && targetLocaleList.get(0).equals(getPrimaryLocale(entry.spoofed))) {
+                return entry.spoofed;
+            }
+            Configuration rawCopy = new Configuration(cfg);
+            Configuration spoofed = new Configuration(cfg);
+            spoofed.setLocales(targetLocaleList);
+            CONFIG_CACHE.put(res, new CachedConfig(rawCopy, spoofed));
+            return spoofed;
+        }
+    }
+
     private static Locale getPrimaryLocale(Configuration cfg) {
         if (cfg == null) {
             return null;
@@ -649,6 +695,19 @@ public final class LocaleSpoofHook implements IXposedHookLoadPackage {
     private static Resources safeGetSystemResources() {
         try {
             return Resources.getSystem();
+        } catch (Throwable ignored) {
+            return null;
+        }
+    }
+
+    private static Object safeGetResourcesImpl(Resources res) {
+        if (res == null) {
+            return null;
+        }
+        try {
+            Field f = Resources.class.getDeclaredField("mResourcesImpl");
+            f.setAccessible(true);
+            return f.get(res);
         } catch (Throwable ignored) {
             return null;
         }
